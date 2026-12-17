@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Study Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>📚 AI Study Assistant</h1>
+    <button id="settingsBtn" class="ghost" type="button">⚙ API key</button>
+  </header>
+
+  <!-- API key panel -->
+  <section id="settings" class="card hidden">
+    <h2>Connect to Claude</h2>
+    <p class="muted">
+      Paste your Anthropic API key. It is saved only in this browser (localStorage)
+      and sent only to Anthropic. Get a key at
+      <a href="https://console.anthropic.com/" target="_blank" rel="noopener">console.anthropic.com</a>.
+    </p>
+    <div class="row">
+      <input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off" />
+      <button id="saveKey" type="button">Save</button>
+      <button id="clearKey" class="ghost" type="button">Remove</button>
+    </div>
+    <p id="keyStatus" class="muted"></p>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="tutor" type="button">💬 Tutor</button>
+    <button class="tab" data-tab="summary" type="button">📝 Summarize</button>
+    <button class="tab" data-tab="flashcards" type="button">🃏 Flashcards</button>
+    <button class="tab" data-tab="quiz" type="button">❓ Quiz</button>
+  </nav>
+
+  <main>
+    <!-- Tutor chat -->
+    <section id="tutor" class="panel card">
+      <div class="row">
+        <label>Level
+          <select id="level">
+            <option>School</option>
+            <option selected>High school</option>
+            <option>University</option>
+          </select>
+        </label>
+        <button id="newChat" class="ghost" type="button">New chat</button>
+      </div>
+      <div id="chatLog" class="chat-log"></div>
+      <form id="chatForm" class="row">
+        <textarea id="chatInput" rows="2" placeholder="Ask anything, e.g. Explain photosynthesis simply"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <!-- Summarize notes -->
+    <section id="summary" class="panel card hidden">
+      <textarea id="notesInput" rows="10" placeholder="Paste your notes or a chapter here..."></textarea>
+      <div class="row">
+        <button id="summarizeBtn" type="button">Summarize</button>
+      </div>
+      <div id="summaryOut" class="output"></div>
+    </section>
+
+    <!-- Flashcards -->
+    <section id="flashcards" class="panel card hidden">
+      <textarea id="flashInput" rows="6" placeholder="Enter a topic (e.g. World War 2) or paste notes..."></textarea>
+      <div class="row">
+        <label>Cards <input id="flashCount" type="number" min="3" max="30" value="10" /></label>
+        <button id="flashBtn" type="button">Make flashcards</button>
+      </div>
+      <div id="flashOut" class="flash-grid"></div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="panel card hidden">
+      <textarea id="quizInput" rows="6" placeholder="Enter a topic or paste notes to be quizzed on..."></textarea>
+      <div class="row">
+        <label>Questions <input id="quizCount" type="number" min="3" max="20" value="5" /></label>
+        <button id="quizBtn" type="button">Make quiz</button>
+      </div>
+      <form id="quizOut"></form>
+      <p id="quizScore" class="score"></p>
+    </section>
+  </main>
+
+  <footer class="muted">Built with Claude · Your notes are sent only to the Anthropic API.</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
